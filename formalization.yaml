@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: "A One-Vertex Threshold for Rounding Clique Partitions of Split Graphs"
+  description: >-
+    (1) Rounding.threshold. There exist types V n in Type for natural n with finite and
+    decidable equality instances, simple graphs G n on them and natural thresholds R n.
+    For all sufficiently large n, V n has size n and G n is connected and split.
+    As n tends to infinity, R²/n tends to 1, m/n² to 1/2 for edge count m,
+    cp/n and (cp-cp*)/n both to 1. Integral and fractional clique partition numbers
+    use exact coverage, as defined in Split Gap I. Locally, Note.optimal means positive
+    weight in some optimal fractional partition. Transition.price minimizes the number
+    of pieces in an exact integral partition using edges, whole such cliques or subsets
+    of such cliques of size at least k. At k=R and k=R+1 the cost divided by m tends
+    to 0 and 1/2 respectively. For each natural sequence t tending to infinity the
+    ratio at R+t tends to 1. The cost increase divided by n² tends to 1/4.
+    The ratio at floor(sqrt n) tends to 1. For every fixed natural t at least 1,
+    every real y below 1-1/(2t) eventually lies below the ratio at R+t.
+  authors: ["Juan Pablo Traverso Gianini"]
+  responsible_maintainers: ["Juan Pablo Traverso Gianini"]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C70"]
+sources:
+  - title: "A One-Vertex Threshold for Rounding Clique Partitions of Split Graphs"
+    type: paper
+    authors: ["Juan Pablo Traverso Gianini"]
+    location: "Preprint 1.0, Theorem 1.1, its consequences and Corollary 6.1, manuscript revision 1c5a80bb5f95e5a4efcdd0c75d26e0f26e791e5c (private at preparation, DOI reserved)"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The threshold is tied to the core. Using the floor of the square root of the total order can give a different regime."
+related_formalizations:
+  - id: "PALOMAR-2026-11-22-000012 v1 (jtraverso/split-clique-partition-gap @ ccb5444b2ecdff9de1d6221133633a25a224953d)"
+    relationship: builds-on
+    note: "The solution imports the clique partition definitions and counting results via GraphBase and GapExtremal.Completion. Only the comparison interface restates definitions."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
+    relationship: adapts
+    note: "The six-module adaptation through WeakPNT is documented in PNT-SOURCE.md."
+status:
+  scope: "All conjuncts of the compared statement. The table, interpretation of the dual incidence design and literature comparisons are outside the comparison."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: manual
+    - method: agent
+      models: ["ChatGPT/Codex"]
+      tool_setup: "Author-directed mathematics and Lean development. Claude (Opus) and Gemini (Neon) also assisted the author with manuscript review."
+  notes: "The single placeholder is in the comparison challenge. The proof has none. Python example checks and Certo certificates are separate from Lean."
+fidelity:
+  divergences: "The fixed-offset liminf uses eventual lower bounds. The order and graph conditions are eventual, so small indices impose no graph restrictions. The registered base is imported as a dependency, and proof modules have been regrouped."
+review:
+  status: agent-reviewed
+  reviewers: ["Codex"]
+  notes: "Local compilation of the solution and challenge. The axiom query lists only the three permitted foundations. Both unrestricted and restricted costs use the same sequence. No external peer review claimed."
+alignment:
+  statements:
+    - source: "Theorem 1.1, consecutive jump, integer square root observation and Corollary 6.1"
+      lean: Rounding.threshold
+      module: RoundingSolution
+      status: proved

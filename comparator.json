@@ -1,0 +1,12 @@
+{
+  "challenge_module": "RoundingChallenge",
+  "solution_module": "RoundingSolution",
+  "theorem_names": [
+    "Rounding.threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
